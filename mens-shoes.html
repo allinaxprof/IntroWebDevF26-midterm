@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Men's Shoes | IMBROKE</title>
     <link rel="stylesheet" type="text/css" href="./css/style.css" />
+    <script src="./js/products.js"></script>
     <script src="./js/main.js"></script>
   </head>
   <body>
@@ -101,16 +102,8 @@
       <!-- back to the general Men's page -->
       <a class="back-link" href="./mens.html">&larr; Back to Men's</a>
       <h1>Men's Shoes</h1>
-      <div class="container">
-        <a href="./products/product-red-shoes.html"><div class="thumb">
-          <img src="./img/redshoesmall.png" alt="Red shoes" />
-          <p>Red Shoes<br />$44.99<br />Sizes: 6 7 8 9 10</p>
-        </div></a>
-        <a href="./products/product-black-shoes.html"><div class="thumb">
-          <img src="./img/blackshoesmall.png" alt="Black shoes" />
-          <p>Black Shoes<br />$49.99<br />Sizes: 6 7 8 9 10</p>
-        </div></a>
-      </div>
+      <!-- product cards are built from js/products.js by showProducts() in js/main.js -->
+      <div class="container" id="product-list" data-gender="men" data-piece="shoes"></div>
     </main>
 
     <!-- footer, same color as the navbar, a grid of col 2 -->

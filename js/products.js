@@ -252,7 +252,7 @@ const products = [
     salePrice: null,
     gender: ["women", "men"],
     piece: "tops",
-    style: [], // not on any casual or evening page yet
+    style: ["casual"],
     sizes: ["S", "M", "L", "XL"],
     image: "img/purpletanksmall.png",
     alt: "Purple tank",

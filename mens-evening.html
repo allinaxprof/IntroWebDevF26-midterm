@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Men's Evening | IMBROKE</title>
     <link rel="stylesheet" type="text/css" href="./css/style.css" />
+    <script src="./js/products.js"></script>
     <script src="./js/main.js"></script>
   </head>
   <body>
@@ -101,34 +102,8 @@
       <!-- back to the general Men's page -->
       <a class="back-link" href="./mens.html">&larr; Back to Men's</a>
       <h1>Men's Evening</h1>
-      <div class="container">
-        <a href="./products/product-black-blazer.html"><div class="thumb">
-          <!-- image inside is a square that fills the card width -->
-          <img src="./img/blackblazer-men.jpeg" alt="Black blazer with a green tie" />
-          <!-- below image is p tag with product name, price (crossed out with the sale price if discounted), and sizes -->
-          <p>Black Blazer<br />$79.99<br />Sizes: S M L XL</p>
-        </div></a>
-        <a href="./products/product-grey-slacks.html"><div class="thumb">
-          <img src="./img/greyslacks-men.jpeg" alt="Charcoal grey slacks" />
-          <p>Grey Slacks<br />$49.99<br />Sizes: 28 30 32 34</p>
-        </div></a>
-        <a href="./products/product-black-jeans.html"><div class="thumb">
-          <img src="./img/blackjeans-both.jpeg" alt="Straight-leg black jeans" />
-          <p>Black Jeans<br />$44.99<br />Sizes: 28 30 32 34</p>
-        </div></a>
-        <a href="./products/product-black-jacket.html"><div class="thumb">
-          <img src="./img/blackjacketsmall.png" alt="Black jacket" />
-          <p>Black Jacket<br />$59.99<br />Sizes: S M L XL</p>
-        </div></a>
-        <a href="./products/product-green-pants.html"><div class="thumb">
-          <img src="./img/greenpant.png" alt="Green pants" />
-          <p>Green Pants<br />$34.99<br />Sizes: S M L XL</p>
-        </div></a>
-        <a href="./products/product-black-shoes.html"><div class="thumb">
-          <img src="./img/blackshoesmall.png" alt="Black shoes" />
-          <p>Black Shoes<br />$49.99<br />Sizes: 6 7 8 9 10</p>
-        </div></a>
-      </div>
+      <!-- product cards are built from js/products.js by showProducts() in js/main.js -->
+      <div class="container" id="product-list" data-gender="men" data-style="evening"></div>
     </main>
 
     <!-- footer, same color as the navbar, a grid of col 2 -->

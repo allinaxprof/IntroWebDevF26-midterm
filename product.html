@@ -84,7 +84,7 @@
       <!-- right side, questionmark icon, a link to My Cart and link to account settings, placeholder Name Name -->
       <div class="account" id="account">
         <img class="icon" src="./img/questionmark.png" alt="Help" />
-        <a href="./cart.html">My Cart</a>
+        <a href="./cart.html">My Cart <span class="cart-count" id="cart-count" hidden>0</span></a>
         <a href="./account.html">Name Name</a>
       </div>
 
@@ -99,7 +99,7 @@
     </header>
 
     <!-- product page, a grid of col 2 -->
-    <!-- everything inside is filled in by showProduct() in js/main.js, using the ?id= in the address -->
+    <!-- filled in by showProduct() -->
     <main class="product" id="product-page">
       <!-- product image on the left, 40vw with a thick accent border -->
       <img id="product-image" />
@@ -115,10 +115,12 @@
 
         <!-- buy buttons, hovering either one shows the popup below -->
         <div class="buy-buttons">
-          <button class="btn" type="button">Add to Cart</button>
-          <button class="btn btn-outline" type="button">Buy Now</button>
+          <button class="btn" type="button" onclick="addToCart()">Add to Cart</button>
+          <button class="btn btn-outline" type="button" onclick="buyNow()">Buy Now</button>
           <div class="hover-modal">Does clicking the button really bring you happiness?</div>
         </div>
+        <!-- "Added to cart!" message -->
+        <p class="added-message" id="added-message" aria-live="polite"></p>
 
         <p class="care" id="product-care"></p>
       </article>

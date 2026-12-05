@@ -84,7 +84,7 @@
       <!-- right side, questionmark icon, a link to My Cart and link to account settings, placeholder Name Name -->
       <div class="account" id="account">
         <img class="icon" src="./img/questionmark.png" alt="Help" />
-        <a href="./cart.html">My Cart</a>
+        <a href="./cart.html">My Cart <span class="cart-count" id="cart-count" hidden>0</span></a>
         <a href="./account.html">Name Name</a>
       </div>
 
@@ -102,7 +102,7 @@
       <!-- back to the general Men's page -->
       <a class="back-link" href="./mens.html">&larr; Back to Men's</a>
       <h1>Men's Shoes</h1>
-      <!-- product cards are built from js/products.js by showProducts() in js/main.js -->
+      <!-- cards filled in by showProducts() -->
       <div class="container" id="product-list" data-gender="men" data-piece="shoes"></div>
     </main>
 

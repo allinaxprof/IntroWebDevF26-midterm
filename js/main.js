@@ -63,18 +63,17 @@ function showProducts() {
   container.innerHTML = shown.map(productCard).join('')
 }
 
-//fill in product.html with the product whose id is in the address, like product.html?id=red-shirt
+//fill product.html from ?id= in the address
 function showProduct() {
   const page = document.getElementById('product-page')
-  // only product.html has this, other pages skip it
-  if (!page) return
+  if (!page) return //only product.html
 
   const id = new URLSearchParams(window.location.search).get('id')
   const product = products.find(function (item) {
     return item.id === id
   })
 
-  //no id, or an id that isn't in the list
+  //no id or wrong id
   if (!product) {
     page.innerHTML = '<article><h2>Product not found</h2>' +
       '<p>This item doesn\'t exist. Maybe you already spent all your money on it.</p>' +
@@ -94,14 +93,153 @@ function showProduct() {
   document.getElementById('product-description').textContent = product.description
   document.getElementById('product-care').textContent = 'Care instructions: ' + product.care
 
-  //one link per size, the second size starts selected
+  //sizes, second one starts selected
   document.getElementById('product-sizes').innerHTML = product.sizes.map(function (size, i) {
     const active = i === 1 ? ' class="active"' : ''
     return '<a href="#"' + active + ' onclick="selectSize(this)">' + size + '</a>'
   }).join(' ')
 }
 
+//cart: array of { id, size, quantity }
+const CART_KEY = 'imbrokeCart'
+
+//read cart from localStorage
+function getCart() {
+  const raw = localStorage.getItem(CART_KEY)
+
+  if (raw) {
+    return JSON.parse(raw)
+  }
+  return [] //nothing saved yet
+}
+
+//save cart and update navbar number
+function saveCart(cart) {
+  if (cart.length === 0) {
+    localStorage.removeItem(CART_KEY) //empty cart, clear the save
+  } else {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart))
+  }
+  updateCartCount()
+}
+
+//sale price if on sale
+function unitPrice(product) {
+  return product.salePrice === null ? product.price : product.salePrice
+}
+
+//find product by id
+function findProduct(id) {
+  return products.find(function (item) {
+    return item.id === id
+  })
+}
+
+//add this page's product in the selected size
+function addToCart() {
+  const id = new URLSearchParams(window.location.search).get('id')
+  const size = document.querySelector('.sizes .active').textContent
+  const cart = getCart()
+
+  //same item and size, add one instead of a new line
+  const existing = cart.find(function (item) {
+    return item.id === id && item.size === size
+  })
+  if (existing) {
+    existing.quantity = existing.quantity + 1
+  } else {
+    cart.push({ id: id, size: size, quantity: 1 })
+  }
+
+  saveCart(cart)
+  document.getElementById('added-message').textContent = 'Added to cart! (Size ' + size + ')'
+}
+
+//add, then go to cart
+function buyNow() {
+  addToCart()
+  window.location.href = './cart.html'
+}
+
+//number next to My Cart
+function updateCartCount() {
+  const count = getCart().reduce(function (total, item) {
+    return total + item.quantity
+  }, 0)
+
+  const bubble = document.getElementById('cart-count')
+  if (!bubble) return
+  bubble.textContent = count
+  bubble.hidden = count === 0 //hide when empty
+}
+
+//+1 or -1, 0 removes it
+function changeQuantity(index, change) {
+  const cart = getCart()
+  cart[index].quantity = cart[index].quantity + change
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1)
+  }
+  saveCart(cart)
+  showCart()
+}
+
+//remove one line
+function removeFromCart(index) {
+  const cart = getCart()
+  cart.splice(index, 1)
+  saveCart(cart)
+  showCart()
+}
+
+//build cart.html from localStorage
+function showCart() {
+  const list = document.getElementById('cart-items')
+  if (!list) return //only cart.html
+
+  const cart = getCart()
+
+  if (cart.length === 0) {
+    list.innerHTML = '<p class="cart-empty">Your cart is empty. Your wallet says thank you.</p>' +
+      '<p class="cart-empty"><a href="./index.html">Go spend some money</a></p>'
+    return
+  }
+
+  let total = 0
+  let html = ''
+
+  cart.forEach(function (item, index) {
+    const product = findProduct(item.id)
+    if (!product) return //not in the list anymore
+
+    const lineTotal = unitPrice(product) * item.quantity
+    total = total + lineTotal
+
+    html += '<div class="cart-item">' +
+      '<a href="./product.html?id=' + product.id + '"><img src="./' + product.image + '" alt="' + product.alt + '" /></a>' +
+      '<div>' +
+        '<h3>' + product.name + '</h3>' +
+        '<p>Size: ' + item.size + '</p>' +
+        '<p class="qty">Qty: ' +
+          '<button class="qty-btn" type="button" onclick="changeQuantity(' + index + ', -1)" aria-label="One less">&minus;</button> ' +
+          item.quantity +
+          ' <button class="qty-btn" type="button" onclick="changeQuantity(' + index + ', 1)" aria-label="One more">+</button>' +
+        '</p>' +
+        '<button class="remove-btn" type="button" onclick="removeFromCart(' + index + ')">Remove</button>' +
+      '</div>' +
+      '<p class="price">' + formatPrice(lineTotal) + '</p>' +
+    '</div>'
+  })
+
+  html += '<p class="cart-total">Total: <strong>' + formatPrice(total) + '</strong></p>'
+  list.innerHTML = html
+}
+
 //build the product list after page has loaded
 document.addEventListener('DOMContentLoaded', showProducts)
 //fill in the product page after it has loaded
 document.addEventListener('DOMContentLoaded', showProduct)
+//navbar cart number on every page
+document.addEventListener('DOMContentLoaded', updateCartCount)
+//build cart page
+document.addEventListener('DOMContentLoaded', showCart)

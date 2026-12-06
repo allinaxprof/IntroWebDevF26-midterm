@@ -501,7 +501,7 @@ h1 {
     z-index: 20;
 }
 
-.btn:hover ~ .hover-modal {
+.btn-outline:hover ~ .hover-modal {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, -50%) scale(1);

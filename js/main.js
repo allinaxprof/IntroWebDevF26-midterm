@@ -1,3 +1,14 @@
+//y2k pastels for the accent color
+const ACCENT_COLORS = ['#b8a4f0', '#98acf0', '#7cb8e8', '#e898c4', '#c49cf0']
+
+//pick a random accent color
+function randomAccent() {
+  const color = ACCENT_COLORS[Math.floor(Math.random() * ACCENT_COLORS.length)]
+  document.documentElement.style.setProperty('--accent-color', color)
+}
+
+randomAccent() //right away so the page doesn't flash the old color
+
 // show/hide the navbar links on phones when the hamburger is clicked
 function toggleShow() {
   // open class makes the header fill the screen

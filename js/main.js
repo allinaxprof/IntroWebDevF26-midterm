@@ -52,6 +52,20 @@ function productCard(product) {
     '</div></a>'
 }
 
+//NEW pictures in the navbar dropdowns, from isNew
+function showNew() {
+  document.querySelectorAll('.dropdown-new').forEach(function (box) {
+    const gender = box.dataset.gender
+    const newItems = products.filter(function (product) {
+      return product.isNew && product.gender.includes(gender)
+    })
+
+    box.innerHTML += newItems.map(function (product) {
+      return '<a href="./product.html?id=' + product.id + '"><img src="./' + product.image + '" alt="New ' + product.name.toLowerCase() + '" /></a>'
+    }).join('')
+  })
+}
+
 //fill the product container on a category page
 function showProducts() {
   const container = document.getElementById('product-list')
@@ -271,6 +285,8 @@ function showCart() {
 document.addEventListener('DOMContentLoaded', showProducts)
 //fill in the product page after it has loaded
 document.addEventListener('DOMContentLoaded', showProduct)
+//navbar NEW pictures on every page
+document.addEventListener('DOMContentLoaded', showNew)
 //navbar cart number on every page
 document.addEventListener('DOMContentLoaded', updateCartCount)
 //build cart page

@@ -265,6 +265,12 @@ nav {
     display: block;
 }
 
+/* card text white, no underline or visited color */
+#product-list a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
 /* sale prices on the SALE page cards */
 .old-price {
     opacity: 0.6;

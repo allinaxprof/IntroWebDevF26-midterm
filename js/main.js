@@ -72,6 +72,27 @@ function showProducts() {
   })
 
   container.innerHTML = shown.map(productCard).join('')
+  animateCards()
+}
+
+//cards fly up when you scroll to them
+function animateCards() {
+  gsap.registerPlugin(ScrollTrigger)
+
+  //the <a> around each card, so it doesn't fight the .thumb hover
+  gsap.utils.toArray('#product-list > a').forEach(function (card) {
+    gsap.from(card, {
+      y: 150,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: card,
+        start: 'top 90%', //when the card's top hits 90% down the screen
+        toggleActions: 'play none none reverse' //goes back down when you scroll up past it
+      }
+    })
+  })
 }
 
 //fill product.html from ?id= in the address

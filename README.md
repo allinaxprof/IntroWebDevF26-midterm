@@ -44,19 +44,6 @@ object. Each one looks like this:
 }
 ```
 
-To fill in `gender`, `piece` and `style`, I looked at which category pages each item was on. That turned up some
-mistakes I had made by hand-copying cards during the midterm:
-
-- I thought I had 21 products, but there were only 20. The 21st file was the blank template.
-- The Purple Tank wasn't on either the Casual or the Evening page, so I made it casual.
-- The Black Jeans were on Women's Evening and both men's style pages, but not Women's Casual. I tagged them as both
-  casual and evening, so now they show up on all four.
-- The main Women's and Men's pages were missing items that were on their own sub-pages (Black Shoes, Green Pants and
-  Purple Tank). This is exactly the kind of mistake the list fixes, because every page now reads from the same place.
-
-I added two fields that weren't in my proposal: `alt`, so the images keep their alt text, and `isNew`, for the
-items in the navbar's NEW dropdowns (see Step 8).
-
 ### Step 2: Category pages built from the list
 
 Each category page now has one empty container instead of the typed-out cards. The container says which products
@@ -176,6 +163,13 @@ function showProducts() {
 
   container.innerHTML = shown.map(productCard).join('')
 }
+//build product card from product object
+function productCard(product) {
+  return '<a href="./product.html?id=' + product.id + '"><div class="thumb">' +
+    '<img src="./' + product.image + '" alt="' + product.alt + '" />' +
+    '<p>' + product.name + '<br />' + priceHTML(product) + '<br />Sizes: ' + product.sizes.join(' ') + '</p>' +
+    '</div></a>'
+}
 ```
 
 How it works:
@@ -202,9 +196,9 @@ gets that product.
 
 ## Other libraries
 
-- **GSAP + ScrollTrigger** (loaded from jsdelivr) for the cards flying up on the category pages.
+- **GSAP + ScrollTrigger** for the cards flying up on the category pages
 - Everything else is my own plain JavaScript: the product list, filtering, card building, URL reading, the cart, the
-  cart count and the random colors. I ended up not needing jQuery.
+  cart count and the random colors
 
 ## Issues I ran into
 
